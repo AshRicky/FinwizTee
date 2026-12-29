@@ -1,0 +1,6 @@
+node_modules/
+# made again by the tools
+work/
+# private: references by other people, old rounds, prompts. Never publish
+local/
+.claude/settings.local.json

@@ -1,0 +1,13 @@
+{
+  "name": "finwiz-tee",
+  "private": true,
+  "description": "The Bullring shirt by Finwiz: web page, print files and the tools that make them",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "page": "node tools/page.mjs sharp",
+    "sheets": "node tools/print.mjs sharp 9621"
+  },
+  "devDependencies": {
+    "sharp": "^0.32.6"
+  }
+}
