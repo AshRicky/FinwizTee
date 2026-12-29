@@ -80,6 +80,8 @@
   track.addEventListener("focusin", (e) => { const c = cards.find((q) => q.el.contains(e.target)); if (!c || !live || !e.target.matches(":focus-visible")) return; const r = secs.get(runSec); scrollTo({ top: r.y + clamp((c.x - vw / 2) / dist) * (r.h - vh), behavior: "auto" }); });
 
   const io = new IntersectionObserver((l) => l.forEach((e) => { const sc = scenes.find((q) => q.el === e.target); if (!sc.near) { sc.near = true; $$("img", sc.el).forEach((i) => { i.loading = "eager"; }); dress(sc, now.shirt, true); if (sc.name === "fit") legs(); } }), { rootMargin: "120% 0px" }), eye = new IntersectionObserver((l) => l.forEach((e) => { scenes.find((q) => q.el === e.target).seen = e.isIntersecting; }), { threshold: 0.02 }); scenes.forEach((s) => { if (!s.near) io.observe(s.el); eye.observe(s.el); });
+  // all thirteen get dressed before the runway is reached, so nobody walks in without a print
+  const soon = new IntersectionObserver((l) => { if (!l.some((e) => e.isIntersecting)) return; soon.disconnect(); $$(".card img").forEach((i) => { i.loading = "eager"; }); }, { rootMargin: "150% 0px" }); soon.observe(runSec);
   measure(); runway(scrollY); let wait = 0; const again = () => { clearTimeout(wait); wait = setTimeout(measure, 120); }; addEventListener("resize", again); addEventListener("load", measure); document.fonts.ready.then(measure); calm.addEventListener("change", measure); new ResizeObserver(again).observe(document.body);
   show(true); requestAnimationFrame(loop);
 })();
