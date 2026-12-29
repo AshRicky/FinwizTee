@@ -44,7 +44,7 @@ node tools/print.mjs sharp 9621                              writes the PDF and 
 node tools/wear.cjs sharp source/parts photos/studio studio  dyes and prints the shirts, also writes work/cutout
 node tools/wear.cjs sharp source/parts photos/world world    the same in their own rooms
 LAYERS=docs/img BASE=1 node tools/wear.cjs sharp source/parts work/tmp studio    the layers the page is dressed with
-node tools/parts.cjs, trace.cjs, glyphs.cjs                  only when an original picture changes
+node tools/parts.cjs, trace.cjs, glyphs.cjs, etch.cjs        only when an original picture changes
 ```
 
 **A new colour:** add it to `LOOKS` (wear.cjs) and `SHIRTS` (print.mjs), then to `ROOM` and `SAY` (page.mjs), run wear.cjs three times (studio, world, layers), then print and page. All photos of the pair lie on each other to the pixel, so cloth, print and jeans stack freely.
@@ -54,6 +54,7 @@ node tools/parts.cjs, trace.cjs, glyphs.cjs                  only when an origin
 - **Headlines** are written with the shirt's own letters. Only B, U, L, R, I, N, G exist: BULL RUN, BRING, BIG, RING. Everything else is Anton, text is Saira (both open licences in `docs/font/OFL.txt`).
 - **Changing colour:** the new room slides in from the right behind one slanted edge (`dress` in page.js). It is painted first and moved after, and it only moves layers.
 - **Bull run:** thirteen shirts walk past while you scroll. Names take turns, one behind the heads, the next in front of the legs, so neighbours never overlap. A shirt with its name below needs jeans that contrast with the letters.
+- **The bull in the wall:** plain rooms carry an etched ink bull, tone on tone (`source/base/etch_bull.webp`, made by the Owner; `node tools/etch.cjs sharp` presses it into `docs/img/etch-light.webp` and `etch-dark.webp`). It belongs to the room's background, never over a mannequin, and has no movement of its own. `--ex --ey --ew` in page.css place it. Sections with photographs, the pale size section and the club section stay without it.
 - **Depth:** big word, both mannequins and the print move at different speeds. Floating pieces are stacked cut-outs of the real art.
 - Works without a mouse, with the keyboard, with reduced motion and without JavaScript. Keep all four.
 - The choice is copied as text, because there is no shop. Orders are "not open yet" on the page.

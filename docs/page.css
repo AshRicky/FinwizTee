@@ -50,10 +50,18 @@ a { color: inherit; }
 .word-radio:has(:focus-visible) { outline: 3px solid var(--on); outline-offset: 3px; }
 .jeans > div, .sizes > div { display: flex; flex-wrap: wrap; gap: 8px; }
 
+/* the bull is pressed into the wall of every plain room: light in dark rooms, dark in pale ones. --ex --ey --ew say where he stands */
+:root { --etch: url(img/etch-light.webp); }
+[data-pale] { --etch: url(img/etch-dark.webp); }
+.top { --ew: 36vw; --ex: 0vw; --ey: 14vw; } .front { --ew: 34vw; --ex: calc(100% - 5vw); --ey: -7vw; } .fit { --ew: 38vw; --ex: calc(100% - 1vw); --ey: 2vw; } .pick { --ew: 38vw; --ex: calc(100% - 1vw); --ey: 1vw; }
+.lane { background: var(--etch) 50% 38% / min(70svh, 50vw) auto no-repeat; }
+.press { background: var(--etch) calc(100% - 3vw) -6vw / 40vw auto no-repeat; }
+.made { background: var(--etch) calc(100% + 1vw) -4vw / 40vw auto no-repeat #0f0e0d; }
+
 /* scenes: room, big word, mannequin behind, mannequin ahead. A new skin is poured over the old one */
 .sec { position: relative; color: var(--on); background: var(--room); }
 .scene { position: absolute; inset: 0; overflow: clip; }
-.skin { position: absolute; inset: 0; contain: strict; background: radial-gradient(80% 90% at 88% -5%, rgb(255 255 255 / .16), transparent 62%), linear-gradient(0deg, rgb(0 0 0 / .24), transparent 48%), var(--room); }
+.skin { position: absolute; inset: 0; contain: strict; background: var(--etch) var(--ex) var(--ey) / var(--ew) auto no-repeat, radial-gradient(80% 90% at 88% -5%, rgb(255 255 255 / .16), transparent 62%), linear-gradient(0deg, rgb(0 0 0 / .24), transparent 48%), var(--room); }
 .half, .giant { position: absolute; will-change: transform; }
 .half { inset: 0; }
 .body { position: absolute; aspect-ratio: 1560 / 2300; }
@@ -158,7 +166,7 @@ a { color: inherit; }
 .pair { font-weight: 650; font-size: 1.25em; }
 
 /* troublemakers */
-.made { position: relative; background: #0f0e0d; color: #f4f3f0; padding: clamp(4rem, 12svh, 9rem) var(--gap) clamp(6rem, 18svh, 13rem); display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(2rem, 6vw, 6rem) clamp(1rem, 2.4vw, 2.5rem); overflow: clip; }
+.made { position: relative; color: #f4f3f0; padding: clamp(4rem, 12svh, 9rem) var(--gap) clamp(6rem, 18svh, 13rem); display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(2rem, 6vw, 6rem) clamp(1rem, 2.4vw, 2.5rem); overflow: clip; }
 .made h2 { grid-column: 1 / 13; position: relative; z-index: 2; margin-bottom: -.35em; pointer-events: none; }
 .made figure { position: relative; will-change: transform; }
 .made img { width: 100%; height: auto; }
@@ -213,7 +221,11 @@ a { color: inherit; }
   .top .giant { width: 112vw; left: -4vw; top: 3.9rem; }
   .top .body { width: 104vw; right: -2vw; top: 5.4rem; }
   .spine { width: auto; margin: 0; padding: 100vw var(--gap) 1.8rem; gap: .95rem; align-self: start; }
-  .top .skin::after { content: ""; position: absolute; inset: 104vw 0 0; background: linear-gradient(0deg, var(--room) 72%, transparent); }
+  .top { --ew: 92vw; --ex: 50%; --ey: 92vw; } .front { --ew: 112vw; --ex: 50%; --ey: 58vw; } .fit { --ew: 100vw; --ex: 50%; --ey: 122vw; } .pick { --ew: 100vw; --ex: 50%; --ey: 88vw; }
+  .lane { background-position: 50% 36svh; background-size: 100vw auto; }
+  .press { background-position: 50% 32svh; background-size: 102vw auto; }
+  .made { background-position: 50% -8vw; background-size: 100vw auto; }
+  .top .half { mask-image: linear-gradient(#000 100vw, transparent 134vw); }
   .spine .lead { font-size: 1.35rem; }
   .now { min-height: 5.3em; }
   .chips > div { grid-template-columns: repeat(7, 1fr); gap: 7px; width: calc(100vw - 2 * var(--gap)); }
@@ -230,15 +242,15 @@ a { color: inherit; }
   .front { min-height: 0; }
   .front .body { width: 172vw; left: -79vw; top: 3vw; }
   .say { width: auto; justify-self: stretch; padding: 118vw var(--gap) 3rem; }
-  .front .skin::after { content: ""; position: absolute; inset: 88vw 0 0; background: linear-gradient(0deg, var(--room) 62%, transparent); }
+  .front .half { mask-image: linear-gradient(#000 88vw, transparent 124vw); }
   .day-head { display: grid; }
-  .sky img { height: 122vw; object-position: 14% 30%; }
+  .sky img { height: 107vw; object-position: 50% 0; }
   .fit, .pick { min-height: 0; }
   .fit .body { width: 92vw; left: 4vw; top: 3vw; translate: none; }
   .mix { width: auto; justify-self: stretch; padding: 146vw var(--gap) 3rem; }
   .pick .body { width: 193vw; top: -8vw; }
   .pick form { width: auto; justify-self: stretch; padding: 108vw var(--gap) 3rem; }
-  .pick .skin::after { content: ""; position: absolute; inset: 92vw 0 0; background: linear-gradient(0deg, var(--room) 82%, transparent); }
+  .pick .half { mask-image: linear-gradient(#000 90vw, transparent 112vw); }
   .sizes > div { display: grid; grid-template-columns: repeat(6, 1fr); width: calc(100vw - 2 * var(--gap)); gap: 6px; }
   .sizes .word-radio { min-width: 0; padding: .3rem 0; }
   .made { grid-template-columns: 1fr; gap: 3rem; }

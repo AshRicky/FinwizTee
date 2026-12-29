@@ -97,9 +97,9 @@
     <p>Morning, Day and Midnight. Drag the sun across.</p>
   </div>
   <div class="sky">
-    <img src="img/sky-morning.webp" width="1664" height="1000" loading="lazy" alt="Morning: a sunrise blend inside the letters, on warm cream">
-    <img class="day" src="img/sky-day.webp" width="1664" height="1000" loading="lazy" alt="Day: white letters with yellow behind them, on sky blue">
-    <img class="night" src="img/sky-midnight.webp" width="1664" height="1000" loading="lazy" alt="Midnight: letters that fade from silver to violet, on dark blue with small stars">
+    <picture><source media="(width <= 760px)" srcset="img/sky-morning-p.webp" width="840" height="900"><img src="img/sky-morning.webp" width="1664" height="1000" loading="lazy" alt="Morning: a sunrise blend inside the letters, on warm cream"></picture>
+    <picture class="day"><source media="(width <= 760px)" srcset="img/sky-day-p.webp" width="840" height="900"><img src="img/sky-day.webp" width="1664" height="1000" loading="lazy" alt="Day: white letters with yellow behind them, on sky blue"></picture>
+    <picture class="night"><source media="(width <= 760px)" srcset="img/sky-midnight-p.webp" width="840" height="900"><img src="img/sky-midnight.webp" width="1664" height="1000" loading="lazy" alt="Midnight: letters that fade from silver to violet, on dark blue with small stars"></picture>
     <input type="range" min="0" max="100" value="26" step="1" id="hour" aria-label="Time of day" aria-valuetext="Between morning and day">
   </div>
   <div class="hours"><button type="button" data-hour="0">Morning</button><button type="button" data-hour="50">Day</button><button type="button" data-hour="100">Midnight</button></div>
